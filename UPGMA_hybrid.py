@@ -1,0 +1,52 @@
+# Hybrid UPGMA (WPGMA, as taught): clustering by hand, then Biopython draws the tree.
+
+# ---------------------------------------------------------------- Part 1: by hand
+names = ["A", "B", "C", "D"]
+d = [[0,  4,  8, 10],
+     [4,  0,  8, 10],
+     [8,  8,  0,  6],
+     [10, 10, 6,  0]]
+
+height = [0] * len(names)                      # how high each node sits above its taxa
+
+while len(names) > 1:
+    n = len(names)
+
+    # find the closest pair (a, b)
+    a, b = 0, 1
+    for i in range(n):
+        for j in range(i+1, n):
+            if d[i][j] < d[a][b]:
+                a, b = i, j
+
+    # branch lengths: new node sits at d/2
+    h = d[a][b] / 2
+    la = h - height[a]
+    lb = h - height[b]
+
+    # join a and b (stored in a)
+    names[a] = f"({names[a]}:{la},{names[b]}:{lb})"
+    height[a] = h
+
+    # new distances (stored in row/column a)
+    for k in range(n):
+        if k != a and k != b:
+            d[a][k] = (d[a][k] + d[b][k]) / 2
+            d[k][a] = d[a][k]
+
+    # remove b
+    del names[b], height[b], d[b]
+    for row in d:
+        del row[b]
+
+newick = names[0] + ";"
+
+# ---------------------------------------------------------------- Part 2: Biopython draws the tree
+try: import Bio, matplotlib
+except ImportError: import os, sys; os.system(f'"{sys.executable}" -m pip install biopython matplotlib')   # install if missing
+
+from Bio import Phylo
+from io import StringIO
+
+tree = Phylo.read(StringIO(newick), "newick")
+Phylo.draw(tree, branch_labels=lambda c: c.branch_length and round(c.branch_length, 4))
