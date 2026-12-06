@@ -18,3 +18,7 @@ scripts ask for the sequences and scores, the tree scripts use the `names` / `d`
 **`Tree_methods_code_to_hand.pdf`**: for UPGMA, NJ and Fitch–Margoliash, the code colour-coded block by block,
 then the same algorithm worked by hand on the script's example, each step in the colour of the code that does it.
 Rebuild it after changing a tree script with `python docs/make_pdf.py` (needs biopython, matplotlib and Chrome).
+
+**`fitchtree/`**: the `fitchtree` package (on PyPI). Version 0.2.0 adds `fitch_margoliash.sequences(seqs)` and
+`fitch_margoliash.fullmat(matrix)`, and uses simple averaging by default (same trees as `FitchMargoliash_hybrid.py`).
+See `fitchtree/PUBLISHING.md` to release it.
