@@ -6,12 +6,14 @@ Hybrid scripts: the algorithm is done by hand in plain Python (Part 1), then a l
 |---|---|---|
 | `needleman_wunsch_hybrid.py` | global score matrix | `njswalig`: traceback matrix + every optimal alignment |
 | `smith_waterman_hybrid.py` | local score matrix | `njswalig`: traceback matrix + every optimal alignment |
-| `UPGMA_hybrid.py` | UPGMA (WPGMA, as taught) | Biopython draws the tree |
-| `NJ_hybrid.py` | neighbour joining (M matrix) | Biopython draws the tree |
-| `FitchMargoliash_hybrid.py` | Fitch–Margoliash (simple averages) | Biopython draws the tree |
+| `UPGMA_hybrid.py` | UPGMA (WPGMA, as taught) from a distance matrix | Biopython draws the tree |
+| `NJ_hybrid.py` | neighbour joining (M matrix) from a distance matrix | Biopython draws the tree |
+| `FitchMargoliash_hybrid.py` | Fitch–Margoliash (simple averages) from a distance matrix | Biopython draws the tree |
+| `UPGMA_hybrid_seqs.py`, `NJ_hybrid_seqs.py`, `FitchMargoliash_hybrid_seqs.py` | the same, starting from **aligned sequences**: the distance matrix (number of differing positions) is built by hand first | Biopython draws the tree |
+| `UPGMA_from_unaligned.py` | starts from **unaligned sequences**: `pyfamsa` aligns them (multiple alignment), then the distance matrix and UPGMA by hand | `pyfamsa` (alignment, at the start) and Biopython (drawing) |
 
 Each script installs its library on first run if it is missing. Run with `python3 <script>`; the alignment
-scripts ask for the sequences and scores, the tree scripts use the `names` / `d` written at their top.
+scripts ask for the sequences and scores, the tree scripts use the `names` / `d` (or `seqs`) written at their top.
 
 **`Tree_methods_code_to_hand.pdf`**: for UPGMA, NJ and Fitch–Margoliash, the code colour-coded block by block,
 then the same algorithm worked by hand on the script's example, each step in the colour of the code that does it.
