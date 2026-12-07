@@ -22,3 +22,9 @@ Rebuild it after changing a tree script with `python docs/make_pdf.py` (needs bi
 **`fitchtree/`**: the `fitchtree` package (on PyPI). Version 0.2.0 adds `fitch_margoliash.sequences(seqs)` and
 `fitch_margoliash.fullmat(matrix)`, and uses simple averaging by default (same trees as `FitchMargoliash_hybrid.py`).
 See `fitchtree/PUBLISHING.md` to release it.
+
+**`njswalig/`**: the `njswalig` package (on PyPI). Version 0.3.0 adds `njbuild`: aligned FASTA → K80 distances →
+rooted neighbour-joining tree with bootstrap support, drawn with a scale bar. See `njswalig/PUBLISHING.md`.
+
+**`njalign/`**: a new package so that `from njalign import njbuild` works (same function, installs everything it
+needs). Publish it after njswalig 0.3.0; see `njalign/PUBLISHING.md`.
