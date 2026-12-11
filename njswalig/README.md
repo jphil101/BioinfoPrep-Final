@@ -156,6 +156,8 @@ result = njbuild("aln.fasta", "K80", 1000)    # 80 also means K80
 result.show()                                 # distance matrix + tree; show(file="tree.png") to save
 ```
 
+`njswalig.njalign("aln.fasta", 80, 1000)` (calling the aligner like a function) is a shortcut for the same thing.
+
 Options: `outgroup="name"` (default: midpoint root), `model="JC69"` or `"p"`, `seed=` for a repeatable
 bootstrap. Columns with gaps or ambiguous bases are left out, as in R's `dist.dna`. The same function is in
 the [njalign](https://pypi.org/project/njalign/) package (`from njalign import njbuild`).

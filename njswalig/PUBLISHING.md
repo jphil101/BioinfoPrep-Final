@@ -1,7 +1,8 @@
 # Publishing `njswalig` to PyPI
 
-**Releasing 0.3.0 (adds `njbuild`; PyPI has 0.2.0):** the version in `src/njswalig/__init__.py` is already
-`0.3.0`. Run steps 1 and 3 below (TestPyPI is optional). Publish this **before** `njalign`, which needs it.
+**Releasing 0.3.1 (adds `njswalig.njalign("aln.fasta", 80, 1000)` as a shortcut for `njbuild`; PyPI has
+0.3.0):** the version in `src/njswalig/__init__.py` is already `0.3.1`. Run steps 1 and 3 below (TestPyPI is
+optional). `njalign` itself needs no new release.
 
 Run these on your Mac from the `njswalig` folder of this repo:
 

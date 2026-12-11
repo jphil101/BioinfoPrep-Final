@@ -18,12 +18,13 @@ Built the score matrix yourself? ``njalign.traceback(seq1, seq2, matrix, scores)
 
 Trees: ``njbuild("aln.fasta", "K80", 1000).show()`` builds a rooted neighbour-joining tree from an aligned
 FASTA file with K80 distances and bootstrap support (needs ``pip install "njswalig[tree]"``).
+``njalign("aln.fasta", 80, 1000)`` does the same.
 """
 
 from itertools import combinations
 
 __all__ = ["njalign", "swalign", "njbuild", "Aligner", "Alignments", "PairAlignment", "Traceback"]
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 _MODES = {"global": "Needleman-Wunsch (global)", "local": "Smith-Waterman (local)"}
 
@@ -169,6 +170,13 @@ class Aligner:
                           for i, j in combinations(range(len(seqs)), 2))
 
     sequence = sequences                               # same thing, either name works
+
+    def __call__(self, fasta, model="K80", replicates=1000, outgroup=None, seed=None):
+        """``njalign("aln.fasta", 80, 1000)`` is a shortcut for ``njbuild("aln.fasta", 80, 1000)``:
+        a rooted neighbour-joining tree with bootstrap support (see :func:`njbuild`)."""
+        if self.mode != "global":
+            raise TypeError("swalign is not callable; for a neighbour-joining tree use njbuild(...) or njalign(...)")
+        return njbuild(fasta, model, replicates, outgroup, seed)
 
     def traceback(self, seq1, seq2, matrix, scores, limit=None, names=None):
         """Trace back through a score matrix you filled in yourself.

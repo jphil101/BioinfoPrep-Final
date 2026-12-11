@@ -10,7 +10,8 @@ import numpy as np
 import pytest
 from Bio.Phylo.TreeConstruction import DistanceMatrix, DistanceTreeConstructor
 
-from njswalig import njbuild
+import njswalig
+from njswalig import njalign, njbuild, swalign
 
 
 def write_fasta(path, seqs):
@@ -241,3 +242,32 @@ def test_skipped_replicates_reported(tmp_path, capsys):
     r.show(file=str(tmp_path / "t.png"))
     out = capsys.readouterr().out
     assert "1000 bootstrap replicates" in out and f"support is out of the {r.used} that worked" in out
+
+
+# ---------------------------------------------------------------- njalign(...) as a shortcut (0.3.1)
+
+def test_three_ways_give_the_same_tree(tmp_path):
+    f = write_fasta(tmp_path / "a.fasta", simulate(seed=9, length=80))
+    results = [njbuild(f, 80, 200, seed=3), njswalig.njbuild(f, 80, 200, seed=3),
+               njswalig.njalign(f, 80, 200, seed=3), njalign(f, 80, 200, seed=3)]
+    for r in results[1:]:
+        assert r.support == results[0].support
+        assert r.tree.format("newick") == results[0].tree.format("newick")
+        assert str(r) == str(results[0])
+
+
+def test_njalign_shortcut_defaults_and_show(tmp_path, capsys):
+    r = njalign(write_fasta(tmp_path / "a.fasta", simulate()))
+    assert (r.model, r.replicates) == ("K80", 1000)
+    r.show(file=str(tmp_path / "t.png"))
+    assert "K80 distances, 1000 bootstrap replicates" in capsys.readouterr().out
+
+
+def test_aligner_still_aligns():
+    (pair,) = njalign.sequences(["GATTACA", "GCATGCU"], [1, -1, -1])
+    assert pair.score == 0
+
+
+def test_swalign_is_not_callable(tmp_path):
+    with pytest.raises(TypeError, match="njbuild"):
+        swalign(write_fasta(tmp_path / "a.fasta", simulate()), 80, 10)
